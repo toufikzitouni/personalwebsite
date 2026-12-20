@@ -2,6 +2,18 @@
   import info from "../values/info.json";
   import LinkIcon from "../components/LinkIcon.svelte";
   let active = "Experience";
+  let mobileMenu;
+  function closeMobileMenu(event) {
+    if (mobileMenu?.open && !mobileMenu.contains(event.target)) {
+      mobileMenu.open = false;
+    }
+  }
+  function handleMenuKey(event) {
+    if (event.key === 'Escape' && mobileMenu?.open) {
+      mobileMenu.open = false;
+      mobileMenu.querySelector('summary').focus();
+    }
+  }
   const companyIcons = {
     "Flock Safety": "flock.png",
     "Soundware Inc": "soundware.svg",
@@ -58,6 +70,8 @@
   }
 </script>
 
+<svelte:window onclick={closeMobileMenu} onkeydown={handleMenuKey} />
+
 <svelte:head>
   <title>Toufik Zitouni — Fullstack Engineer</title>
   <meta
@@ -72,7 +86,7 @@
     <a class="wordmark" href="#biography" aria-label="Toufik Zitouni home"
       >Toufik<span>.</span></a
     >
-    <nav aria-label="Main navigation">
+    <nav class="desktop-navigation" aria-label="Main navigation">
       <a href="#biography">About Me</a>
       <a href="#resume">Experience</a>
       <a
@@ -82,6 +96,18 @@
         rel="noreferrer"><LinkIcon name="download" />Download CV</a
       >
     </nav>
+    <details class="mobile-menu" bind:this={mobileMenu}>
+      <summary aria-label="Navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
+        </svg>
+      </summary>
+      <nav class="mobile-navigation" aria-label="Mobile navigation">
+        <a href="#biography" onclick={() => mobileMenu.open = false}>About Me</a>
+        <a href="#resume" onclick={() => mobileMenu.open = false}>Experience</a>
+        <a href="/assets/files/document.pdf" target="_blank" rel="noreferrer" onclick={() => mobileMenu.open = false}><LinkIcon name="download" />Download Resume</a>
+      </nav>
+    </details>
   </header>
 
   <main>
@@ -156,8 +182,8 @@
             aria-controls={`panel-${tab.toLowerCase()}`}
             tabindex={active === tab ? 0 : -1}
             class:active={active === tab}
-            on:click={() => (active = tab)}
-            on:keydown={(event) => moveTab(event, index)}>{tab}</button
+            onclick={() => (active = tab)}
+            onkeydown={(event) => moveTab(event, index)}>{tab}</button
           >
         {/each}
       </div>

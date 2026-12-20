@@ -4,5 +4,7 @@
 </script>
 
 <Router>
-  <Route path="/" component={LandingPage} />
+  <Route path="/">
+    <LandingPage />
+  </Route>
 </Router>

@@ -1,3 +1,18 @@
+# Personal website
+
+Use Node.js 22.12 or newer and Yarn Classic 1.22.22. The `.nvmrc` file selects Node 22.
+
+```sh
+nvm use
+corepack yarn install --frozen-lockfile
+corepack yarn dev
+```
+
+Build with `corepack yarn build`. Audit all dependencies with `corepack yarn audit`.
+Commit `package.json` and `yarn.lock` together when updating dependencies.
+
+---
+
 # Svelte + Vite
 
 This template should help get you started developing with Svelte in Vite.
